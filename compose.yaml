@@ -12,10 +12,10 @@ services:
     security_opt:
       - no-new-privileges:true
     ports:
-      - "8088:8088"
+      - "${PORT:-8088}:${PORT:-8088}"
     environment:
-      - TZ=Europe/Copenhagen
-      - PORT=8088
+      - TZ=${TZ:-Europe/Copenhagen}
+      - PORT=${PORT:-8088}
       - MQTT_HOST=${MQTT_HOST:-mosquitto}
       - MQTT_PORT=${MQTT_PORT:-1883}
       - MQTT_USER=${MQTT_USER:-}
