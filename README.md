@@ -1,12 +1,83 @@
 # 🕰️ Digital Grandfather Clock Engine
 
-An open-source, local-first **Digital Grandfather Clock** web engine designed to run on a portrait **1080 × 1920** display (e.g. wall-mounted kiosk screens, smart home dashboards, Raspberry Pi, or embedded displays).
+[![Live Demo](https://img.shields.io/badge/Live_Demo-hjertis.github.io%2Fmodern--clock-0ea5e9?style=for-the-badge&logo=githubpages&logoColor=white)](https://hjertis.github.io/modern-clock/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-22c55e?style=for-the-badge)](LICENSE)
+[![TypeScript + Three.js](https://img.shields.io/badge/Frontend-TypeScript%20%2B%20Three.js-3178c6?style=for-the-badge&logo=typescript&logoColor=white)](#)
+[![Rust + MQTT](https://img.shields.io/badge/Backend-Rust%20%2B%20Axum%20%2B%20MQTT-f97316?style=for-the-badge&logo=rust&logoColor=white)](#-backend-ingestion-daemon-rust--axum--mqtt)
+
+An open-source, local-first **Digital Grandfather Clock** designed for portrait **1080 × 1920** displays (wall-mounted kiosk screens, Raspberry Pi builds, and Home Assistant smart-home dashboards).
+
+<p align="center">
+  <a href="https://hjertis.github.io/modern-clock/">
+    <img src="public/og-preview.png" alt="Digital Grandfather Clock — 10 Portrait 2D/3D Themes" width="100%" />
+  </a>
+</p>
 
 > ### 🚀 [**Launch Live Interactive Demo → `hjertis.github.io/modern-clock`**](https://hjertis.github.io/modern-clock/)
 >
-> Switch themes, preview `Active` / `Night` / `Sleep` presence modes, and trigger sample doorbell & security notifications directly in your browser.
+> Switch between all **10 built-in 2D/3D themes**, preview `Active` / `Night` / `Sleep` presence modes, and trigger sample doorbell & security notifications directly in your browser.
 
-Built with **Vanilla ES6+ TypeScript** and **Vite** with **zero runtime dependencies** for minimal CPU/memory footprint on low-power hardware.
+### ✨ Highlights
+
+- **10 Pluggable Portrait Themes** — From Three.js 3D horology (`Tourbillon 3D`, `Celestial Orrery`, `Chrono-Containment Reactor`) to `Nixie Chronograph`, `PCB-2049`, `Vector CRT Oscilloscope`, `Mariana Abyss`, and `Vienna Classic`.
+- **Real Astronomical Ephemeris** — `Celestial Astrolabe & Orrery` computes live planetary & lunar positions via `astronomy-engine`.
+- **Epoch-Locked Pendulum Physics** — Drift-free simple harmonic motion synced to true wall-clock time.
+- **Procedural Web Audio** — Theme-aware mechanical ticks, chimes, and alert tones.
+- **Smart-Home Ready (Rust + MQTT)** — Lightweight Axum daemon bridges Home Assistant, MQTT sensors, and HTTP webhooks directly to the clock's glance notification chamber over WebSockets.
+- **Presence & Sleep Modes** — Automatic `Active` / `Night` / `Sleep` scheduling with Screen Wake Lock for 24/7 wall kiosks.
+
+---
+
+## 🎨 Built-in Theme Gallery
+
+<table>
+  <tr>
+    <td align="center" width="25%">
+      <img src="docs/screenshots/orrery_3d.png" alt="Celestial Astrolabe & Orrery 3D" width="100%" /><br />
+      <strong>🪐 Celestial Orrery 3D</strong><br />
+      <sub>Live planetary ephemeris</sub>
+    </td>
+    <td align="center" width="25%">
+      <img src="docs/screenshots/tourbillon_3d.png" alt="Horological Tourbillon 3D" width="100%" /><br />
+      <strong>⚙️ Tourbillon 3D</strong><br />
+      <sub>Skeletonized 3D brass movement</sub>
+    </td>
+    <td align="center" width="25%">
+      <img src="docs/screenshots/reactor_3d.png" alt="Chrono-Containment Reactor 3D" width="100%" /><br />
+      <strong>☢️ Chrono-Containment Reactor</strong><br />
+      <sub>Plasma arc pendulum & glow</sub>
+    </td>
+    <td align="center" width="25%">
+      <img src="docs/screenshots/nixie_hybrid.png" alt="Nixie Chronograph" width="100%" /><br />
+      <strong>🔥 Nixie Chronograph</strong><br />
+      <sub>IN-18 tubes + walnut regulator</sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="25%">
+      <img src="docs/screenshots/pcb_2049.png" alt="PCB-2049 Industrial Silicon" width="100%" /><br />
+      <strong>⚡ PCB-2049 / Silicon</strong><br />
+      <sub>4-layer ENIG PCB + wafer bob</sub>
+    </td>
+    <td align="center" width="25%">
+      <img src="docs/screenshots/vector_oscilloscope.png" alt="Vector CRT Oscilloscope" width="100%" /><br />
+      <strong>📈 Vector CRT Oscilloscope</strong><br />
+      <sub>XY Lissajous phosphor scope</sub>
+    </td>
+    <td align="center" width="25%">
+      <img src="docs/screenshots/mariana_abyss.png" alt="Mariana Abyss" width="100%" /><br />
+      <strong>🌊 Mariana Abyss</strong><br />
+      <sub>Deep-sea caustics & sonar</sub>
+    </td>
+    <td align="center" width="25%">
+      <img src="docs/screenshots/vienna_classic.png" alt="Vienna Classic" width="100%" /><br />
+      <strong>🕰️ Vienna Classic</strong><br />
+      <sub>Traditional regulator dial</sub>
+    </td>
+  </tr>
+</table>
+
+> Also includes **🟢 Silicon Master // Rev B** (`pcb_2049_emerald`) and **🎛️ Hybrid Analog/Digital** (`hybrid_base`). Want to build your own 2D or 3D theme? See [`documentation/CREATING_THEMES.md`](documentation/CREATING_THEMES.md).
 
 ---
 
